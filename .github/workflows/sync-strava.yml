@@ -1,0 +1,51 @@
+name: Sync Strava activities
+
+# Keeps _data/activities.yml up to date so the /activities/ timeline reflects
+# new Strava activities without manual work. Requires three repo secrets:
+#   STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN
+# (Settings > Secrets and variables > Actions). See tools/sync_strava.py.
+#
+# A commit here touches _data/activities.yml, which matches deploy.yml's
+# "**.yml" trigger path, so a successful sync also redeploys the site.
+
+on:
+  schedule:
+    - cron: "12 */3 * * *" # every 3 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests pyyaml
+
+      - name: Fetch latest activities
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+        run: python tools/sync_strava.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- _data/activities.yml; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/activities.yml
+          git commit -m "chore: sync Strava activities"
+          git push
