@@ -3,24 +3,38 @@
  * with Leaflet, loaded by the theme itself when a page sets `map: true`. */
 
 (function () {
+  // Keys are lower-cased, loosely matched against whatever a GPX file's
+  // <trk><type> happens to contain (Komoot and Strava don't agree on this).
   const ICONS = {
-    Hike: 'fa-person-hiking',
-    Walk: 'fa-person-walking',
-    Snowshoe: 'fa-person-hiking',
-    Run: 'fa-person-running',
-    TrailRun: 'fa-person-running',
-    Ride: 'fa-person-biking',
-    GravelRide: 'fa-person-biking',
-    MountainBikeRide: 'fa-person-biking',
-    EBikeRide: 'fa-person-biking',
-    VirtualRide: 'fa-person-biking',
-    AlpineSki: 'fa-person-skiing',
-    BackcountrySki: 'fa-person-skiing',
-    NordicSki: 'fa-person-skiing-nordic',
-    Snowboard: 'fa-person-snowboarding',
-    RockClimbing: 'fa-mountain',
+    hike: 'fa-person-hiking',
+    hiking: 'fa-person-hiking',
+    walk: 'fa-person-walking',
+    walking: 'fa-person-walking',
+    snowshoe: 'fa-person-hiking',
+    run: 'fa-person-running',
+    running: 'fa-person-running',
+    trailrun: 'fa-person-running',
+    ride: 'fa-person-biking',
+    cycling: 'fa-person-biking',
+    mountainbiking: 'fa-person-biking',
+    gravelride: 'fa-person-biking',
+    mountainbikeride: 'fa-person-biking',
+    ebikeride: 'fa-person-biking',
+    skiing: 'fa-person-skiing',
+    alpineski: 'fa-person-skiing',
+    backcountryski: 'fa-person-skiing',
+    nordicski: 'fa-person-skiing-nordic',
+    snowboard: 'fa-person-snowboarding',
+    climbing: 'fa-mountain',
+    rockclimbing: 'fa-mountain',
   };
-  const DEFAULT_ICON = 'fa-location-dot';
+  const DEFAULT_ICON = 'fa-person-hiking';
+
+  function iconFor(sport) {
+    if (!sport) return DEFAULT_ICON;
+    const key = sport.toLowerCase().replace(/[^a-z]/g, '');
+    return ICONS[key] || DEFAULT_ICON;
+  }
 
   function decodePolyline(str, precision) {
     precision = Math.pow(10, precision || 5);
@@ -60,6 +74,7 @@
   }
 
   function formatDuration(seconds) {
+    if (!seconds) return '-';
     const h = Math.floor(seconds / 3600);
     const m = Math.round((seconds % 3600) / 60);
     return h > 0 ? `${h}h ${m}m` : `${m}m`;
@@ -75,20 +90,21 @@
   }
 
   function activityCard(activity) {
-    const icon = ICONS[activity.sport_type] || ICONS[activity.type] || DEFAULT_ICON;
+    const icon = iconFor(activity.sport);
+    const name = activity.source_url
+      ? `<a href="${activity.source_url}" target="_blank" rel="noopener">${activity.name}</a>`
+      : activity.name;
     const card = document.createElement('div');
     card.className = 'activity-card';
     card.innerHTML = `
       <div class="activity-map" data-polyline="${activity.polyline}"></div>
       <div class="activity-info">
-        <div class="activity-name">
-          <a href="https://www.strava.com/activities/${activity.id}" target="_blank" rel="noopener">${activity.name}</a>
-        </div>
+        <div class="activity-name">${name}</div>
         <div class="activity-meta">
           <span><i class="fa-solid ${icon}"></i>${formatDate(activity.start_date)}</span>
           <span><i class="fa-solid fa-ruler"></i>${formatDistance(activity.distance_m)}</span>
           <span><i class="fa-solid fa-mountain"></i>${Math.round(activity.elevation_gain_m)} m</span>
-          <span><i class="fa-solid fa-stopwatch"></i>${formatDuration(activity.moving_time_s)}</span>
+          <span><i class="fa-solid fa-stopwatch"></i>${formatDuration(activity.duration_s)}</span>
         </div>
       </div>
     `;

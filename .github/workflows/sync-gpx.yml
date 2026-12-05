@@ -1,0 +1,49 @@
+name: Build activities from GPX
+
+# Turns every file in _gpx/ into an entry on /activities/. Drop a GPX export
+# (from Komoot or Strava, see _gpx/README.md) into _gpx/, commit and push -
+# this regenerates _data/activities.yml, which matches deploy.yml's "**.yml"
+# trigger path, so it also redeploys the site. No API keys, no account
+# credentials involved.
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - "_gpx/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Build activities.yml from _gpx/
+        run: python tools/sync_gpx.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- _data/activities.yml; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/activities.yml
+          git commit -m "chore: rebuild activities.yml from _gpx/"
+          git push
