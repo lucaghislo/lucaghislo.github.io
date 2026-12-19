@@ -8,12 +8,12 @@ middle_name:
 last_name: Ghislotti
 email: luca@lucaghislotti.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Luca Ghislotti, Research Fellow at INFN Pavia. Design and characterization of low-noise, low-power analog integrated circuits for silicon detector readout in high-energy physics and astrophysics experiments (GAPS).
+  Luca Ghislotti, Postdoctoral Researcher at INFN Pavia (FLARE project). Design and characterization of low-noise, low-power analog integrated circuits for silicon detector readout in high-energy physics and astrophysics experiments (GAPS), and radiation-hard FinFET electronics.
 footer_text: >
 # Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
 # Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 # Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: Luca Ghislotti, analog integrated circuits, CMOS, ASIC, readout electronics, silicon detectors, charge sensitive amplifier, GAPS, INFN, University of Bergamo # add your own keywords or leave empty
+keywords: Luca Ghislotti, analog integrated circuits, CMOS, ASIC, readout electronics, silicon detectors, charge sensitive amplifier, FinFET, radiation hardness, FLARE, GAPS, INFN, University of Bergamo # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 📡 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
