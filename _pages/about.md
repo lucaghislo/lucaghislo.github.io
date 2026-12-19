@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Ph.D., Computer Engineer, Postdoctoral Researcher at INFN Pavia.
+subtitle: Ph.D., Computer Engineer, Postdoctoral Researcher at INFN.
 
 profile:
   align: right
