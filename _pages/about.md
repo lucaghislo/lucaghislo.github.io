@@ -24,6 +24,6 @@ I received my **Ph.D. in Engineering and Applied Sciences** from the [University
 
 Since 2022 I have been part of the [General AntiParticle Spectrometer](https://gaps1.astro.ucla.edu/gaps/index.html) (GAPS) collaboration, a NASA/JAXA/INFN/ASI Antarctic balloon experiment searching for cosmic-ray antinuclei as a signature of dark matter. I tested and calibrated the Si(Li) tracker readout electronics up to the 2024 campaign at McMurdo Station, before the first flight in December 2025, and I am now designing the 65 nm CMOS readout ASIC for the tracker upgrade.
 
-🏔️ Outside the lab, I spend my free time hiking and mountaineering in the Alps. My tours are on [Komoot](https://www.komoot.com/it-it/user/4059073076208) and [Strava](https://www.strava.com/athletes/1262000695).
+🏔️ Outside the lab, I enjoy hiking and mountaineering in the Alps. My tours are on [Komoot](https://www.komoot.com/it-it/user/4059073076208) and [Strava](https://www.strava.com/athletes/1262000695).
 
 📄 Download my [curriculum vitae](/assets/pdf/CV_scientific_luca_ghislotti.pdf).
